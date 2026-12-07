@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orari-lavoro-pwa-v1';
+const CACHE_NAME = 'orari-lavoro-pwa-v2';
 const ASSETS = [
   './',
   './index.html',

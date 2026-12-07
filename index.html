@@ -23,7 +23,7 @@
       --warning: #d97706;
       --danger: #dc2626;
       --border: #475569;
-      --radius: 12px;
+      --radius: 14px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -31,13 +31,92 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
     }
+    .hidden { display: none !important; }
+
+    /* SCHERMATA LOGIN INIZIALE */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 65%);
+      text-align: center;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .app-logo {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px auto;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
+    }
+    .login-card h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.55rem;
+      letter-spacing: 0.3px;
+    }
+    .login-card p {
+      margin: 0 0 22px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .google-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    }
+    .google-btn:hover { background: #f1f5f9; }
+    .login-config-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+    .login-error {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+
+    /* APP PRINCIPALE POST-LOGIN */
+    #appShell { padding-bottom: 84px; }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -46,13 +125,21 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .brand { display: flex; flex-direction: column; }
-    .brand strong { font-size: 1rem; letter-spacing: 0.2px; }
-    .brand span { font-size: 0.75rem; color: var(--muted); }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .mini-logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-info { display: flex; flex-direction: column; }
+    .brand-info strong { font-size: 0.98rem; }
+    .brand-info span { font-size: 0.74rem; color: #4ade80; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+
     button, .btn {
       border: none;
-      border-radius: var(--radius);
+      border-radius: 10px;
       padding: 10px 14px;
       font-size: 0.9rem;
       font-weight: 600;
@@ -64,12 +151,13 @@
       justify-content: center;
       gap: 6px;
     }
-    button:hover, .btn:hover { background: var(--primary-hover); }
+    button:hover { background: var(--primary-hover); }
     button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     button.success { background: var(--success); }
     button.warning { background: var(--warning); }
     button.danger { background: var(--danger); }
-    button.small { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    button.small { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+
     main { max-width: 780px; margin: 0 auto; padding: 14px; }
     .card {
       background: var(--surface);
@@ -96,7 +184,7 @@
       font-size: 0.95rem;
     }
     input[type="checkbox"] { width: auto; transform: scale(1.2); margin-right: 6px; }
-    .checks { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px 0; }
+    .checks { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px 0; }
     .check-pill {
       display: inline-flex;
       align-items: center;
@@ -144,6 +232,7 @@
     }
     .badge.synced { background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid #16a34a; }
     .badge.pending { background: rgba(217, 119, 6, 0.2); color: #fbbf24; border: 1px solid #d97706; }
+
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -157,13 +246,12 @@
       background: transparent;
       color: var(--muted);
       border-radius: 0;
-      padding: 10px 4px;
+      padding: 11px 4px;
       flex-direction: column;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       gap: 3px;
     }
-    .nav-btn.active { color: #38bdf8; background: rgba(2, 132, 199, 0.12); }
-    .hidden { display: none !important; }
+    .nav-btn.active { color: #38bdf8; background: rgba(2, 132, 199, 0.14); }
     .toast {
       position: fixed;
       bottom: 76px;
@@ -177,258 +265,301 @@
       font-weight: 600;
       z-index: 50;
       box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      white-space: nowrap;
     }
-    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
-    .dot-ok { background: #22c55e; }
-    .dot-off { background: #ef4444; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <strong>Orari Lavoro</strong>
-      <span id="driveStatusText"><span class="status-dot dot-off"></span>Drive non connesso</span>
-    </div>
-    <div class="header-actions">
-      <button id="installBtn" class="warning small hidden">Installa</button>
-      <button id="loginBtn" class="small">Accedi Google</button>
-      <button id="syncAllBtn" class="success small" title="Sincronizza su Google Drive">Sync Drive</button>
-    </div>
-  </header>
 
-  <main>
-    <!-- VISTA 1: INSERIMENTO -->
-    <section id="view-form">
-      <div class="card">
-        <h2>Nuova Registrazione Giornaliera</h2>
-        <form id="entryForm">
-          <div class="grid-2">
-            <div class="field">
-              <label for="operatore">Operatore / Squadra</label>
-              <input type="text" id="operatore" placeholder="Es. Nicola oppure Nicola , Ovidiu" required />
-            </div>
-            <div class="field">
-              <label for="data">Data</label>
-              <input type="date" id="data" required />
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label for="inizioMattina">Inizio Mattina</label>
-              <input type="time" id="inizioMattina" value="08:00" />
-            </div>
-            <div class="field">
-              <label for="fineMattina">Fine Mattina</label>
-              <input type="time" id="fineMattina" value="12:00" />
-            </div>
-            <div class="field">
-              <label for="inizioPom">Inizio Pomeriggio</label>
-              <input type="time" id="inizioPom" value="13:00" />
-            </div>
-            <div class="field">
-              <label for="finePom">Fine Pomeriggio</label>
-              <input type="time" id="finePom" value="17:00" />
-            </div>
-          </div>
-
-          <div class="checks">
-            <label class="check-pill"><input type="checkbox" id="flagTrasferta" /> Trasferta</label>
-            <label class="check-pill"><input type="checkbox" id="flagFerie" /> Ferie</label>
-            <label class="check-pill"><input type="checkbox" id="flagPermesso" /> Permesso</label>
-            <label class="check-pill"><input type="checkbox" id="flagMalattia" /> Malattia</label>
-            <label class="check-pill"><input type="checkbox" id="flagFestivita" /> Festività</label>
-          </div>
-
-          <div class="grid-3">
-            <div class="field">
-              <label for="orePermesso">Ore Permesso</label>
-              <input type="number" step="0.5" min="0" id="orePermesso" value="0" />
-            </div>
-            <div class="field">
-              <label>Ore Lavorate (Auto)</label>
-              <input type="text" id="oreLavorateAuto" readonly />
-            </div>
-            <div class="field">
-              <label>Straordinari >8h (Auto)</label>
-              <input type="text" id="straordinariAuto" readonly />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="luogo">Luogo / Cantiere / Commessa</label>
-            <input type="text" id="luogo" placeholder="Es. Magazzino, Milano, OMG..." />
-          </div>
-
-          <h3>Nota Spese</h3>
-          <div class="grid-3">
-            <div class="field">
-              <label for="spesaVitto">Vitto / Pranzo (€)</label>
-              <input type="number" step="0.01" min="0" id="spesaVitto" value="0.00" />
-            </div>
-            <div class="field">
-              <label for="chiVitto">Chi / Pagato da</label>
-              <input type="text" id="chiVitto" placeholder="Es. Nicola, Costantin" />
-            </div>
-            <div class="field">
-              <label for="pagVitto">Metodo Vitto</label>
-              <select id="pagVitto">
-                <option value="Carta di credito">Carta di credito</option>
-                <option value="Contanti">Contanti</option>
-                <option value="Carta DKV">Carta DKV</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-3">
-            <div class="field">
-              <label for="spesaHotel">Pernottamento (€)</label>
-              <input type="number" step="0.01" min="0" id="spesaHotel" value="0.00" />
-            </div>
-            <div class="field">
-              <label for="chiHotel">Chi Hotel</label>
-              <input type="text" id="chiHotel" placeholder="Es. Nicola , Ovidiu" />
-            </div>
-            <div class="field">
-              <label for="pagHotel">Metodo Hotel</label>
-              <select id="pagHotel">
-                <option value="Carta di credito">Carta di credito</option>
-                <option value="Contanti">Contanti</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label for="spesaCarburante">Carburante / Pedaggi / AdBlue (€)</label>
-              <input type="number" step="0.01" min="0" id="spesaCarburante" value="0.00" />
-            </div>
-            <div class="field">
-              <label for="pagCarburante">Metodo Carburante</label>
-              <select id="pagCarburante">
-                <option value="Carta DKV">Carta DKV</option>
-                <option value="Carta di credito">Carta di credito</option>
-                <option value="Contanti">Contanti</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label for="spesaAltro">Altre Spese / Materiali (€)</label>
-              <input type="number" step="0.01" min="0" id="spesaAltro" value="0.00" />
-            </div>
-            <div class="field">
-              <label for="pagAltro">Metodo Altre Spese</label>
-              <select id="pagAltro">
-                <option value="Carta di credito">Carta di credito</option>
-                <option value="Contanti">Contanti</option>
-                <option value="Carta DKV">Carta DKV</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="note">Note / Dettaglio Spese</label>
-            <textarea id="note" rows="2" placeholder="Dettagli scontrini, materiali, trasferte..."></textarea>
-          </div>
-
-          <div class="summary-bar">
-            <span>Totale Spese Giorno: <strong id="totaleSpeseAuto">€ 0.00</strong></span>
-            <span>Salvataggio: <strong>DB Locale + Drive "orari lavoro"</strong></span>
-          </div>
-
-          <h3>Foto Scontrini / Ricevute (fino a 4)</h3>
-          <div class="photo-grid" id="photoInputs"></div>
-
-          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="submit" class="success" style="flex:1;">Salva sul Telefono e Sincronizza</button>
-            <button type="button" id="resetFormBtn" class="secondary">Pulisci</button>
-          </div>
-        </form>
+  <!-- SCHERMATA 0: LOGO ORARI DI LAVORO + LOGIN GOOGLE OBBLIGATORIO -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="app-logo" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14.5"></polyline>
+        </svg>
       </div>
-    </section>
+      <h1>Orari di Lavoro</h1>
+      <p>Accedi con il tuo account Google per preparare la cartella <strong>orari lavoro</strong> su Drive e iniziare a registrare ore e scontrini.</p>
 
-    <!-- VISTA 2: STORICO LOCALE -->
-    <section id="view-history" class="hidden">
-      <div class="card">
-        <h2>Storico sul Telefono (IndexedDB)</h2>
-        <div class="grid-2">
+      <button id="mainGoogleLoginBtn" class="google-btn" type="button">
+        <svg width="20" height="20" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Accedi con Google
+      </button>
+
+      <div style="margin-top: 12px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+        <button id="installBtn" class="warning small hidden" type="button">Installa App sul Telefono</button>
+        <button id="toggleClientIdBtn" class="secondary small" type="button">Configura Client ID</button>
+      </div>
+
+      <div id="loginErrorBox" class="login-error hidden"></div>
+
+      <div id="loginConfigBox" class="login-config-box hidden">
+        <div class="field">
+          <label for="loginClientIdInput">Google OAuth Client ID (Web Application)</label>
+          <input type="text" id="loginClientIdInput" placeholder="es. 123456789-xxxx.apps.googleusercontent.com" />
+        </div>
+        <button id="saveLoginClientIdBtn" class="success small" type="button" style="width:100%;">Salva Client ID</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICAZIONE COMPLETA (VISIBILE DOPO LOGIN GOOGLE) -->
+  <div id="appShell" class="hidden">
+    <header>
+      <div class="brand">
+        <div class="mini-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14.5"></polyline>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <strong>Orari di Lavoro</strong>
+          <span id="driveUserLabel">Drive connesso • cartella "orari lavoro"</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="syncAllBtn" class="success small" type="button">Sync</button>
+        <button id="logoutBtn" class="secondary small" type="button">Esci</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- VISTA 1: INSERIMENTO -->
+      <section id="view-form">
+        <div class="card">
+          <h2>Nuova Registrazione Giornaliera</h2>
+          <form id="entryForm">
+            <div class="grid-2">
+              <div class="field">
+                <label for="operatore">Operatore / Squadra</label>
+                <input type="text" id="operatore" placeholder="Es. Nicola oppure Nicola , Ovidiu" required />
+              </div>
+              <div class="field">
+                <label for="data">Data</label>
+                <input type="date" id="data" required />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="inizioMattina">Inizio Mattina</label>
+                <input type="time" id="inizioMattina" value="08:00" />
+              </div>
+              <div class="field">
+                <label for="fineMattina">Fine Mattina</label>
+                <input type="time" id="fineMattina" value="12:00" />
+              </div>
+              <div class="field">
+                <label for="inizioPom">Inizio Pomeriggio</label>
+                <input type="time" id="inizioPom" value="13:00" />
+              </div>
+              <div class="field">
+                <label for="finePom">Fine Pomeriggio</label>
+                <input type="time" id="finePom" value="17:00" />
+              </div>
+            </div>
+
+            <div class="checks">
+              <label class="check-pill"><input type="checkbox" id="flagTrasferta" /> Trasferta</label>
+              <label class="check-pill"><input type="checkbox" id="flagFerie" /> Ferie</label>
+              <label class="check-pill"><input type="checkbox" id="flagPermesso" /> Permesso</label>
+              <label class="check-pill"><input type="checkbox" id="flagMalattia" /> Malattia</label>
+              <label class="check-pill"><input type="checkbox" id="flagFestivita" /> Festività</label>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="orePermesso">Ore Permesso</label>
+                <input type="number" step="0.5" min="0" id="orePermesso" value="0" />
+              </div>
+              <div class="field">
+                <label>Ore Lavorate (Auto)</label>
+                <input type="text" id="oreLavorateAuto" readonly />
+              </div>
+              <div class="field">
+                <label>Straordinari >8h (Auto)</label>
+                <input type="text" id="straordinariAuto" readonly />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="luogo">Luogo / Cantiere / Commessa</label>
+              <input type="text" id="luogo" placeholder="Es. Magazzino, Milano, OMG..." />
+            </div>
+
+            <h3>Nota Spese</h3>
+            <div class="grid-3">
+              <div class="field">
+                <label for="spesaVitto">Vitto / Pranzo (€)</label>
+                <input type="number" step="0.01" min="0" id="spesaVitto" value="0.00" />
+              </div>
+              <div class="field">
+                <label for="chiVitto">Chi / Pagato da</label>
+                <input type="text" id="chiVitto" placeholder="Es. Nicola, Costantin" />
+              </div>
+              <div class="field">
+                <label for="pagVitto">Metodo Vitto</label>
+                <select id="pagVitto">
+                  <option value="Carta di credito">Carta di credito</option>
+                  <option value="Contanti">Contanti</option>
+                  <option value="Carta DKV">Carta DKV</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="spesaHotel">Pernottamento (€)</label>
+                <input type="number" step="0.01" min="0" id="spesaHotel" value="0.00" />
+              </div>
+              <div class="field">
+                <label for="chiHotel">Chi Hotel</label>
+                <input type="text" id="chiHotel" placeholder="Es. Nicola , Ovidiu" />
+              </div>
+              <div class="field">
+                <label for="pagHotel">Metodo Hotel</label>
+                <select id="pagHotel">
+                  <option value="Carta di credito">Carta di credito</option>
+                  <option value="Contanti">Contanti</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="spesaCarburante">Carburante / Pedaggi / AdBlue (€)</label>
+                <input type="number" step="0.01" min="0" id="spesaCarburante" value="0.00" />
+              </div>
+              <div class="field">
+                <label for="pagCarburante">Metodo Carburante</label>
+                <select id="pagCarburante">
+                  <option value="Carta DKV">Carta DKV</option>
+                  <option value="Carta di credito">Carta di credito</option>
+                  <option value="Contanti">Contanti</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="spesaAltro">Altre Spese / Materiali (€)</label>
+                <input type="number" step="0.01" min="0" id="spesaAltro" value="0.00" />
+              </div>
+              <div class="field">
+                <label for="pagAltro">Metodo Altre Spese</label>
+                <select id="pagAltro">
+                  <option value="Carta di credito">Carta di credito</option>
+                  <option value="Contanti">Contanti</option>
+                  <option value="Carta DKV">Carta DKV</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="note">Note / Dettaglio Spese</label>
+              <textarea id="note" rows="2" placeholder="Dettagli scontrini, materiali, trasferte..."></textarea>
+            </div>
+
+            <div class="summary-bar">
+              <span>Totale Spese Giorno: <strong id="totaleSpeseAuto">€ 0.00</strong></span>
+              <span>Destinazione: <strong>Drive / orari lavoro</strong></span>
+            </div>
+
+            <h3>Foto Scontrini / Ricevute (fino a 4)</h3>
+            <div class="photo-grid" id="photoInputs"></div>
+
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="success" style="flex:1;">Salva e Invia su Google Drive</button>
+              <button type="button" id="resetFormBtn" class="secondary">Pulisci</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VISTA 2: STORICO LOCALE -->
+      <section id="view-history" class="hidden">
+        <div class="card">
+          <h2>Storico Registrazioni (Telefono + Drive)</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="filterMese">Filtra Mese</label>
+              <input type="month" id="filterMese" />
+            </div>
+            <div class="field">
+              <label for="filterSync">Stato Sincronizzazione</label>
+              <select id="filterSync">
+                <option value="all">Tutti</option>
+                <option value="pending">Da sincronizzare</option>
+                <option value="synced">Sincronizzati su Drive</option>
+              </select>
+            </div>
+          </div>
+          <div id="historySummary" class="summary-bar"></div>
+          <div id="historyList"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 3: CONDIVISIONE TITOLARE -->
+      <section id="view-share" class="hidden">
+        <div class="card">
+          <h2>Condivisione con il Titolare</h2>
+          <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
+            Condividi la tua cartella <strong><code>orari lavoro</code></strong> con l'email Google del titolare per fargli visualizzare orari e foto degli scontrini.
+          </p>
           <div class="field">
-            <label for="filterMese">Filtra Mese</label>
-            <input type="month" id="filterMese" />
+            <label for="titolareEmail">Email Google del Titolare</label>
+            <input type="email" id="titolareEmail" placeholder="titolare@azienda.it" />
           </div>
           <div class="field">
-            <label for="filterSync">Stato Sincronizzazione</label>
-            <select id="filterSync">
-              <option value="all">Tutti</option>
-              <option value="pending">Da sincronizzare</option>
-              <option value="synced">Sincronizzati su Drive</option>
+            <label for="titolareRuolo">Permesso per il Titolare</label>
+            <select id="titolareRuolo">
+              <option value="reader">Sola lettura (consigliato)</option>
+              <option value="writer">Modifica</option>
             </select>
           </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button id="shareFolderBtn" class="success" type="button">Condividi Cartella "orari lavoro"</button>
+            <button id="openFolderBtn" class="secondary" type="button">Apri Cartella su Drive</button>
+          </div>
+          <div id="shareResult" style="margin-top: 12px; font-size: 0.88rem; color: #38bdf8;"></div>
         </div>
-        <div id="historySummary" class="summary-bar"></div>
-        <div id="historyList"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- VISTA 3: CONDIVISIONE TITOLARE -->
-    <section id="view-share" class="hidden">
-      <div class="card">
-        <h2>Condivisione con il Titolare</h2>
-        <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
-          Tutti i dati, il file foglio di calcolo e le foto degli scontrini vengono salvati nella cartella
-          <strong><code>orari lavoro</code></strong> sul Google Drive del lavoratore.
-          Condividendo quella cartella con l'account Google del titolare, il titolare potrà consultare tutto in autonomia.
-        </p>
-        <div class="field">
-          <label for="titolareEmail">Email Google del Titolare</label>
-          <input type="email" id="titolareEmail" placeholder="titolare@azienda.it" />
+      <!-- VISTA 4: IMPOSTAZIONI -->
+      <section id="view-settings" class="hidden">
+        <div class="card">
+          <h2>Configurazione Google OAuth</h2>
+          <div class="field">
+            <label for="googleClientId">Google OAuth Client ID</label>
+            <input type="text" id="googleClientId" placeholder="xxxx.apps.googleusercontent.com" />
+          </div>
+          <button id="saveSettingsBtn" class="success" type="button">Salva Client ID</button>
         </div>
-        <div class="field">
-          <label for="titolareRuolo">Permesso per il Titolare</label>
-          <select id="titolareRuolo">
-            <option value="reader">Sola lettura (consigliato)</option>
-            <option value="writer">Modifica</option>
-          </select>
+        <div class="card">
+          <h3>Backup / Pulizia</h3>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button id="exportCsvBtn" class="secondary" type="button">Scarica CSV Locale</button>
+            <button id="clearLocalBtn" class="danger small" type="button">Svuota Cache Locale</button>
+          </div>
         </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button id="shareFolderBtn" class="success">Condividi Cartella "orari lavoro"</button>
-          <button id="openFolderBtn" class="secondary">Apri Cartella su Drive</button>
-        </div>
-        <div id="shareResult" style="margin-top: 12px; font-size: 0.88rem; color: #38bdf8;"></div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- VISTA 4: IMPOSTAZIONI GOOGLE CLOUD -->
-    <section id="view-settings" class="hidden">
-      <div class="card">
-        <h2>Configurazione Google Drive OAuth</h2>
-        <p style="color: var(--muted); font-size: 0.88rem;">
-          Inserisci il tuo <strong>Client ID OAuth 2.0</strong> (Web Application) creato in Google Cloud Console con origine autorizzata il dominio GitHub Pages.
-        </p>
-        <div class="field">
-          <label for="googleClientId">Google OAuth Client ID</label>
-          <input type="text" id="googleClientId" placeholder="xxxx.apps.googleusercontent.com" />
-        </div>
-        <button id="saveSettingsBtn" class="success">Salva Client ID</button>
-      </div>
-      <div class="card">
-        <h3>Esportazione / Backup Locale</h3>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button id="exportCsvBtn" class="secondary">Scarica CSV Locale</button>
-          <button id="clearLocalBtn" class="danger small">Svuota Cache Locale</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-view="view-form"><span>Inserisci</span></button>
-    <button class="nav-btn" data-view="view-history"><span>Storico</span></button>
-    <button class="nav-btn" data-view="view-share"><span>Titolare</span></button>
-    <button class="nav-btn" data-view="view-settings"><span>Impostazioni</span></button>
-  </nav>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="view-form" type="button"><span>Inserisci</span></button>
+      <button class="nav-btn" data-view="view-history" type="button"><span>Storico</span></button>
+      <button class="nav-btn" data-view="view-share" type="button"><span>Titolare</span></button>
+      <button class="nav-btn" data-view="view-settings" type="button"><span>Impostazioni</span></button>
+    </nav>
+  </div>
 
   <div id="toast" class="toast hidden"></div>
 
@@ -454,6 +585,17 @@
       t.classList.remove('hidden');
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById('loginErrorBox');
+      if (!msg) {
+        box.classList.add('hidden');
+        box.textContent = '';
+        return;
+      }
+      box.textContent = msg;
+      box.classList.remove('hidden');
     }
 
     function openDB() {
@@ -498,6 +640,64 @@
         req.onsuccess = () => resolve(req.result || []);
         req.onerror = () => reject(req.error);
       });
+    }
+
+    function enterAppAfterLogin() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+    }
+
+    function logoutToLoginScreen() {
+      accessToken = null;
+      rootFolderId = null;
+      receiptsFolderId = null;
+      sheetFileId = null;
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      showToast('Disconnesso');
+    }
+
+    async function getClientId() {
+      const saved = await idbGet(STORE_META, 'clientId');
+      return (saved && saved.value) || DEFAULT_CLIENT_ID;
+    }
+
+    async function connectGoogleDrive() {
+      showLoginError('');
+      const clientId = (await getClientId()).trim();
+      if (!clientId) {
+        document.getElementById('loginConfigBox').classList.remove('hidden');
+        showLoginError('Inserisci prima il tuo Google OAuth Client ID qui sotto e premi Salva Client ID.');
+        return;
+      }
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        showLoginError('Libreria Google non ancora caricata. Controlla la connessione internet e riprova.');
+        return;
+      }
+      try {
+        tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: clientId,
+          scope: SCOPES,
+          error_callback: (err) => {
+            showLoginError('Errore popup Google: ' + (err.message || err.type || 'Accesso non riuscito. Verifica origine https://tek74.github.io e Utenti di test su Google Cloud.'));
+          },
+          callback: async (resp) => {
+            if (resp.error) {
+              showLoginError('Errore OAuth Google: ' + resp.error + (resp.error_description ? ' - ' + resp.error_description : ''));
+              return;
+            }
+            accessToken = resp.access_token;
+            enterAppAfterLogin();
+            showToast('Accesso effettuato! Preparazione cartella Drive...');
+            await ensureDriveWorkspace();
+            await syncPendingRecords();
+            await renderHistory();
+          }
+        });
+        tokenClient.requestAccessToken({ prompt: 'consent' });
+      } catch (e) {
+        showLoginError('Errore avvio login Google: ' + e.message);
+      }
     }
 
     function initPhotoBoxes() {
@@ -572,55 +772,17 @@
       return { netWorked, extra, tot };
     }
 
-    async function getClientId() {
-      const saved = await idbGet(STORE_META, 'clientId');
-      return (saved && saved.value) || DEFAULT_CLIENT_ID;
-    }
-
-    function updateDriveStatus() {
-      const el = document.getElementById('driveStatusText');
-      if (accessToken) {
-        el.innerHTML = '<span class="status-dot dot-ok"></span>Drive connesso';
-      } else {
-        el.innerHTML = '<span class="status-dot dot-off"></span>Drive non connesso';
-      }
-    }
-
-    async function connectGoogleDrive(interactive = true) {
-      const clientId = await getClientId();
-      if (!clientId) {
-        showToast('Imposta prima il Client ID in Impostazioni');
-        switchView('view-settings');
-        return;
-      }
-      if (!window.google || !google.accounts || !google.accounts.oauth2) {
-        showToast('Servizio Google non ancora caricato');
-        return;
-      }
-      tokenClient = google.accounts.oauth2.initTokenClient({
-        client_id: clientId,
-        scope: SCOPES,
-        callback: async (resp) => {
-          if (resp.error) {
-            showToast('Accesso Google annullato');
-            return;
-          }
-          accessToken = resp.access_token;
-          updateDriveStatus();
-          showToast('Connesso a Google Drive');
-          await ensureDriveWorkspace();
-          await syncPendingRecords();
-        }
-      });
-      tokenClient.requestAccessToken({ prompt: interactive ? 'consent' : '' });
-    }
-
     async function driveFetch(url, options = {}) {
-      if (!accessToken) throw new Error('Token Google mancante');
+      if (!accessToken) throw new Error('Sessione Google scaduta');
       const headers = Object.assign({}, options.headers || {}, {
         'Authorization': 'Bearer ' + accessToken
       });
       const res = await fetch(url, Object.assign({}, options, { headers }));
+      if (res.status === 401) {
+        logoutToLoginScreen();
+        showLoginError('Sessione Google scaduta. Effettua nuovamente l'accesso.');
+        throw new Error('401 Unauthorized');
+      }
       if (!res.ok) {
         const errText = await res.text();
         throw new Error('Errore Drive API: ' + res.status + ' ' + errText);
@@ -777,10 +939,10 @@
           await syncCsvToDrive();
         }
         await renderHistory();
-        showToast('Sincronizzato su Google Drive ("orari lavoro")');
+        showToast('Salvato nella cartella Drive "orari lavoro"');
       } catch (err) {
         console.error(err);
-        showToast('Errore sincronizzazione: salvato in locale');
+        showToast('Salvato sul telefono (Drive non raggiungibile ora)');
       }
     }
 
@@ -828,13 +990,7 @@
       };
 
       await idbPut(STORE_RECORDS, record);
-      showToast('Salvato sul telefono');
-
-      if (accessToken) {
-        await syncPendingRecords();
-      } else {
-        await renderHistory();
-      }
+      await syncPendingRecords();
       resetFormKeepUser();
     });
 
@@ -904,8 +1060,6 @@
       const email = document.getElementById('titolareEmail').value.trim();
       const role = document.getElementById('titolareRuolo').value;
       if (!email) { showToast('Inserisci l'email del titolare'); return; }
-      if (!accessToken) { await connectGoogleDrive(true); }
-      if (!accessToken) return;
       try {
         await ensureDriveWorkspace();
         await driveFetch(`https://www.googleapis.com/drive/v3/files/${rootFolderId}/permissions?sendNotificationEmail=true`, {
@@ -926,15 +1080,26 @@
     });
 
     document.getElementById('openFolderBtn').addEventListener('click', async () => {
-      if (!accessToken) { await connectGoogleDrive(true); }
-      if (!accessToken) return;
       await ensureDriveWorkspace();
       window.open(`https://drive.google.com/drive/folders/${rootFolderId}`, '_blank');
+    });
+
+    document.getElementById('toggleClientIdBtn').addEventListener('click', () => {
+      document.getElementById('loginConfigBox').classList.toggle('hidden');
+    });
+
+    document.getElementById('saveLoginClientIdBtn').addEventListener('click', async () => {
+      const cid = document.getElementById('loginClientIdInput').value.trim();
+      await idbPut(STORE_META, { key: 'clientId', value: cid });
+      document.getElementById('googleClientId').value = cid;
+      showLoginError('');
+      showToast('Client ID salvato! Ora premi Accedi con Google');
     });
 
     document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
       const cid = document.getElementById('googleClientId').value.trim();
       await idbPut(STORE_META, { key: 'clientId', value: cid });
+      document.getElementById('loginClientIdInput').value = cid;
       showToast('Client ID salvato');
     });
 
@@ -971,11 +1136,9 @@
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
 
-    document.getElementById('loginBtn').addEventListener('click', () => connectGoogleDrive(true));
-    document.getElementById('syncAllBtn').addEventListener('click', async () => {
-      if (!accessToken) await connectGoogleDrive(true);
-      else await syncPendingRecords();
-    });
+    document.getElementById('mainGoogleLoginBtn').addEventListener('click', connectGoogleDrive);
+    document.getElementById('logoutBtn').addEventListener('click', logoutToLoginScreen);
+    document.getElementById('syncAllBtn').addEventListener('click', syncPendingRecords);
     document.getElementById('resetFormBtn').addEventListener('click', resetFormKeepUser);
     document.getElementById('filterMese').addEventListener('change', renderHistory);
     document.getElementById('filterSync').addEventListener('change', renderHistory);
@@ -1008,10 +1171,11 @@
       const savedCid = await idbGet(STORE_META, 'clientId');
       if (savedCid && savedCid.value) {
         document.getElementById('googleClientId').value = savedCid.value;
+        document.getElementById('loginClientIdInput').value = savedCid.value;
+      } else {
+        document.getElementById('loginConfigBox').classList.remove('hidden');
       }
       recalcTotals();
-      updateDriveStatus();
-      await renderHistory();
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW:', err));

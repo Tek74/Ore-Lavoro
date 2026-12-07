@@ -1,7 +1,7 @@
 {
   "name": "Orari Lavoro & Note Spese",
   "short_name": "Orari Lavoro",
-  "description": "App PWA con database locale IndexedDB e sincronizzazione su Google Drive (cartella 'orari lavoro')",
+  "description": "App PWA con accesso Google Drive, database locale IndexedDB e salvataggio nella cartella 'orari lavoro'",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
