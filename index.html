@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Orari Lavoro" />
+  <title>Orari Lavoro & Note Spese</title>
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: #475569;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-size: 1rem; letter-spacing: 0.2px; }
+    .brand span { font-size: 0.75rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    button, .btn {
+      border: none;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:hover, .btn:hover { background: var(--primary-hover); }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    button.success { background: var(--success); }
+    button.warning { background: var(--warning); }
+    button.danger { background: var(--danger); }
+    button.small { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    main { max-width: 780px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 560px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.95rem;
+    }
+    input[type="checkbox"] { width: auto; transform: scale(1.2); margin-right: 6px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px 0; }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(2, 132, 199, 0.14);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .photo-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .photo-box img { width: 100%; height: 110px; object-fit: cover; border-radius: 6px; margin-top: 6px; }
+    .record-item {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .record-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .badge.synced { background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid #16a34a; }
+    .badge.pending { background: rgba(217, 119, 6, 0.2); color: #fbbf24; border: 1px solid #d97706; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #0b1120;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      padding: 10px 4px;
+      flex-direction: column;
+      font-size: 0.72rem;
+      gap: 3px;
+    }
+    .nav-btn.active { color: #38bdf8; background: rgba(2, 132, 199, 0.12); }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0284c7;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    .dot-ok { background: #22c55e; }
+    .dot-off { background: #ef4444; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>Orari Lavoro</strong>
+      <span id="driveStatusText"><span class="status-dot dot-off"></span>Drive non connesso</span>
+    </div>
+    <div class="header-actions">
+      <button id="installBtn" class="warning small hidden">Installa</button>
+      <button id="loginBtn" class="small">Accedi Google</button>
+      <button id="syncAllBtn" class="success small" title="Sincronizza su Google Drive">Sync Drive</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- VISTA 1: INSERIMENTO -->
+    <section id="view-form">
+      <div class="card">
+        <h2>Nuova Registrazione Giornaliera</h2>
+        <form id="entryForm">
+          <div class="grid-2">
+            <div class="field">
+              <label for="operatore">Operatore / Squadra</label>
+              <input type="text" id="operatore" placeholder="Es. Nicola oppure Nicola , Ovidiu" required />
+            </div>
+            <div class="field">
+              <label for="data">Data</label>
+              <input type="date" id="data" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="inizioMattina">Inizio Mattina</label>
+              <input type="time" id="inizioMattina" value="08:00" />
+            </div>
+            <div class="field">
+              <label for="fineMattina">Fine Mattina</label>
+              <input type="time" id="fineMattina" value="12:00" />
+            </div>
+            <div class="field">
+              <label for="inizioPom">Inizio Pomeriggio</label>
+              <input type="time" id="inizioPom" value="13:00" />
+            </div>
+            <div class="field">
+              <label for="finePom">Fine Pomeriggio</label>
+              <input type="time" id="finePom" value="17:00" />
+            </div>
+          </div>
+
+          <div class="checks">
+            <label class="check-pill"><input type="checkbox" id="flagTrasferta" /> Trasferta</label>
+            <label class="check-pill"><input type="checkbox" id="flagFerie" /> Ferie</label>
+            <label class="check-pill"><input type="checkbox" id="flagPermesso" /> Permesso</label>
+            <label class="check-pill"><input type="checkbox" id="flagMalattia" /> Malattia</label>
+            <label class="check-pill"><input type="checkbox" id="flagFestivita" /> Festività</label>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="orePermesso">Ore Permesso</label>
+              <input type="number" step="0.5" min="0" id="orePermesso" value="0" />
+            </div>
+            <div class="field">
+              <label>Ore Lavorate (Auto)</label>
+              <input type="text" id="oreLavorateAuto" readonly />
+            </div>
+            <div class="field">
+              <label>Straordinari >8h (Auto)</label>
+              <input type="text" id="straordinariAuto" readonly />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="luogo">Luogo / Cantiere / Commessa</label>
+            <input type="text" id="luogo" placeholder="Es. Magazzino, Milano, OMG..." />
+          </div>
+
+          <h3>Nota Spese</h3>
+          <div class="grid-3">
+            <div class="field">
+              <label for="spesaVitto">Vitto / Pranzo (€)</label>
+              <input type="number" step="0.01" min="0" id="spesaVitto" value="0.00" />
+            </div>
+            <div class="field">
+              <label for="chiVitto">Chi / Pagato da</label>
+              <input type="text" id="chiVitto" placeholder="Es. Nicola, Costantin" />
+            </div>
+            <div class="field">
+              <label for="pagVitto">Metodo Vitto</label>
+              <select id="pagVitto">
+                <option value="Carta di credito">Carta di credito</option>
+                <option value="Contanti">Contanti</option>
+                <option value="Carta DKV">Carta DKV</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="spesaHotel">Pernottamento (€)</label>
+              <input type="number" step="0.01" min="0" id="spesaHotel" value="0.00" />
+            </div>
+            <div class="field">
+              <label for="chiHotel">Chi Hotel</label>
+              <input type="text" id="chiHotel" placeholder="Es. Nicola , Ovidiu" />
+            </div>
+            <div class="field">
+              <label for="pagHotel">Metodo Hotel</label>
+              <select id="pagHotel">
+                <option value="Carta di credito">Carta di credito</option>
+                <option value="Contanti">Contanti</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="spesaCarburante">Carburante / Pedaggi / AdBlue (€)</label>
+              <input type="number" step="0.01" min="0" id="spesaCarburante" value="0.00" />
+            </div>
+            <div class="field">
+              <label for="pagCarburante">Metodo Carburante</label>
+              <select id="pagCarburante">
+                <option value="Carta DKV">Carta DKV</option>
+                <option value="Carta di credito">Carta di credito</option>
+                <option value="Contanti">Contanti</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="spesaAltro">Altre Spese / Materiali (€)</label>
+              <input type="number" step="0.01" min="0" id="spesaAltro" value="0.00" />
+            </div>
+            <div class="field">
+              <label for="pagAltro">Metodo Altre Spese</label>
+              <select id="pagAltro">
+                <option value="Carta di credito">Carta di credito</option>
+                <option value="Contanti">Contanti</option>
+                <option value="Carta DKV">Carta DKV</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="note">Note / Dettaglio Spese</label>
+            <textarea id="note" rows="2" placeholder="Dettagli scontrini, materiali, trasferte..."></textarea>
+          </div>
+
+          <div class="summary-bar">
+            <span>Totale Spese Giorno: <strong id="totaleSpeseAuto">€ 0.00</strong></span>
+            <span>Salvataggio: <strong>DB Locale + Drive "orari lavoro"</strong></span>
+          </div>
+
+          <h3>Foto Scontrini / Ricevute (fino a 4)</h3>
+          <div class="photo-grid" id="photoInputs"></div>
+
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="success" style="flex:1;">Salva sul Telefono e Sincronizza</button>
+            <button type="button" id="resetFormBtn" class="secondary">Pulisci</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISTA 2: STORICO LOCALE -->
+    <section id="view-history" class="hidden">
+      <div class="card">
+        <h2>Storico sul Telefono (IndexedDB)</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="filterMese">Filtra Mese</label>
+            <input type="month" id="filterMese" />
+          </div>
+          <div class="field">
+            <label for="filterSync">Stato Sincronizzazione</label>
+            <select id="filterSync">
+              <option value="all">Tutti</option>
+              <option value="pending">Da sincronizzare</option>
+              <option value="synced">Sincronizzati su Drive</option>
+            </select>
+          </div>
+        </div>
+        <div id="historySummary" class="summary-bar"></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: CONDIVISIONE TITOLARE -->
+    <section id="view-share" class="hidden">
+      <div class="card">
+        <h2>Condivisione con il Titolare</h2>
+        <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.45;">
+          Tutti i dati, il file foglio di calcolo e le foto degli scontrini vengono salvati nella cartella
+          <strong><code>orari lavoro</code></strong> sul Google Drive del lavoratore.
+          Condividendo quella cartella con l'account Google del titolare, il titolare potrà consultare tutto in autonomia.
+        </p>
+        <div class="field">
+          <label for="titolareEmail">Email Google del Titolare</label>
+          <input type="email" id="titolareEmail" placeholder="titolare@azienda.it" />
+        </div>
+        <div class="field">
+          <label for="titolareRuolo">Permesso per il Titolare</label>
+          <select id="titolareRuolo">
+            <option value="reader">Sola lettura (consigliato)</option>
+            <option value="writer">Modifica</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="shareFolderBtn" class="success">Condividi Cartella "orari lavoro"</button>
+          <button id="openFolderBtn" class="secondary">Apri Cartella su Drive</button>
+        </div>
+        <div id="shareResult" style="margin-top: 12px; font-size: 0.88rem; color: #38bdf8;"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: IMPOSTAZIONI GOOGLE CLOUD -->
+    <section id="view-settings" class="hidden">
+      <div class="card">
+        <h2>Configurazione Google Drive OAuth</h2>
+        <p style="color: var(--muted); font-size: 0.88rem;">
+          Inserisci il tuo <strong>Client ID OAuth 2.0</strong> (Web Application) creato in Google Cloud Console con origine autorizzata il dominio GitHub Pages.
+        </p>
+        <div class="field">
+          <label for="googleClientId">Google OAuth Client ID</label>
+          <input type="text" id="googleClientId" placeholder="xxxx.apps.googleusercontent.com" />
+        </div>
+        <button id="saveSettingsBtn" class="success">Salva Client ID</button>
+      </div>
+      <div class="card">
+        <h3>Esportazione / Backup Locale</h3>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="exportCsvBtn" class="secondary">Scarica CSV Locale</button>
+          <button id="clearLocalBtn" class="danger small">Svuota Cache Locale</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="view-form"><span>Inserisci</span></button>
+    <button class="nav-btn" data-view="view-history"><span>Storico</span></button>
+    <button class="nav-btn" data-view="view-share"><span>Titolare</span></button>
+    <button class="nav-btn" data-view="view-settings"><span>Impostazioni</span></button>
+  </nav>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const DB_NAME = 'OrariLavoroDB';
+    const DB_VERSION = 1;
+    const STORE_RECORDS = 'records';
+    const STORE_META = 'meta';
+    const SCOPES = 'https://www.googleapis.com/auth/drive.file';
+    const DEFAULT_CLIENT_ID = '';
+
+    let db = null;
+    let accessToken = null;
+    let tokenClient = null;
+    let deferredPrompt = null;
+    let rootFolderId = null;
+    let receiptsFolderId = null;
+    let sheetFileId = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_RECORDS)) {
+            database.createObjectStore(STORE_RECORDS, { keyPath: 'id' });
+          }
+          if (!database.objectStoreNames.contains(STORE_META)) {
+            database.createObjectStore(STORE_META, { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function idbPut(storeName, value) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(value);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function idbGet(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function initPhotoBoxes() {
+      const container = document.getElementById('photoInputs');
+      container.innerHTML = '';
+      for (let i = 1; i <= 4; i++) {
+        const box = document.createElement('div');
+        box.className = 'photo-box';
+        box.innerHTML = `
+          <label for="foto${i}">Scontrino ${i}</label>
+          <input type="file" id="foto${i}" accept="image/*" capture="environment" data-idx="${i}" />
+          <img id="preview${i}" class="hidden" alt="Anteprima scontrino ${i}" />
+        `;
+        container.appendChild(box);
+      }
+      container.querySelectorAll('input[type="file"]').forEach((inp) => {
+        inp.addEventListener('change', (e) => {
+          const idx = e.target.dataset.idx;
+          const file = e.target.files[0];
+          const img = document.getElementById('preview' + idx);
+          if (!file) { img.classList.add('hidden'); return; }
+          const reader = new FileReader();
+          reader.onload = () => {
+            img.src = reader.result;
+            img.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+    }
+
+    function parseTimeToHours(t) {
+      if (!t || !t.includes(':')) return null;
+      const [h, m] = t.split(':').map(Number);
+      return h + (m / 60);
+    }
+
+    function formatHours(h) {
+      const mins = Math.round(h * 60);
+      const hh = Math.floor(mins / 60);
+      const mm = Math.abs(mins % 60);
+      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    function recalcTotals() {
+      const isOffDay = document.getElementById('flagFerie').checked ||
+                       document.getElementById('flagMalattia').checked ||
+                       document.getElementById('flagFestivita').checked;
+      let worked = 0;
+      if (!isOffDay) {
+        const m1 = parseTimeToHours(document.getElementById('inizioMattina').value);
+        const m2 = parseTimeToHours(document.getElementById('fineMattina').value);
+        const p1 = parseTimeToHours(document.getElementById('inizioPom').value);
+        const p2 = parseTimeToHours(document.getElementById('finePom').value);
+        if (m1 !== null && m2 !== null && m2 > m1) worked += (m2 - m1);
+        if (p1 !== null && p2 !== null && p2 > p1) worked += (p2 - p1);
+      } else {
+        worked = 8;
+      }
+      const perm = parseFloat(document.getElementById('orePermesso').value) || 0;
+      const netWorked = Math.max(0, worked - perm);
+      const extra = Math.max(0, netWorked - 8);
+      document.getElementById('oreLavorateAuto').value = formatHours(netWorked);
+      document.getElementById('straordinariAuto').value = formatHours(extra);
+
+      const vitto = parseFloat(document.getElementById('spesaVitto').value) || 0;
+      const hotel = parseFloat(document.getElementById('spesaHotel').value) || 0;
+      const carb = parseFloat(document.getElementById('spesaCarburante').value) || 0;
+      const altro = parseFloat(document.getElementById('spesaAltro').value) || 0;
+      const tot = vitto + hotel + carb + altro;
+      document.getElementById('totaleSpeseAuto').textContent = `€ ${tot.toFixed(2)}`;
+      return { netWorked, extra, tot };
+    }
+
+    async function getClientId() {
+      const saved = await idbGet(STORE_META, 'clientId');
+      return (saved && saved.value) || DEFAULT_CLIENT_ID;
+    }
+
+    function updateDriveStatus() {
+      const el = document.getElementById('driveStatusText');
+      if (accessToken) {
+        el.innerHTML = '<span class="status-dot dot-ok"></span>Drive connesso';
+      } else {
+        el.innerHTML = '<span class="status-dot dot-off"></span>Drive non connesso';
+      }
+    }
+
+    async function connectGoogleDrive(interactive = true) {
+      const clientId = await getClientId();
+      if (!clientId) {
+        showToast('Imposta prima il Client ID in Impostazioni');
+        switchView('view-settings');
+        return;
+      }
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        showToast('Servizio Google non ancora caricato');
+        return;
+      }
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: SCOPES,
+        callback: async (resp) => {
+          if (resp.error) {
+            showToast('Accesso Google annullato');
+            return;
+          }
+          accessToken = resp.access_token;
+          updateDriveStatus();
+          showToast('Connesso a Google Drive');
+          await ensureDriveWorkspace();
+          await syncPendingRecords();
+        }
+      });
+      tokenClient.requestAccessToken({ prompt: interactive ? 'consent' : '' });
+    }
+
+    async function driveFetch(url, options = {}) {
+      if (!accessToken) throw new Error('Token Google mancante');
+      const headers = Object.assign({}, options.headers || {}, {
+        'Authorization': 'Bearer ' + accessToken
+      });
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error('Errore Drive API: ' + res.status + ' ' + errText);
+      }
+      return res;
+    }
+
+    async function findOrCreateFolder(name, parentId = null) {
+      let q = `mimeType='application/vnd.google-apps.folder' and name='${name.replace(/'/g, "\'")}' and trashed=false`;
+      if (parentId) q += ` and '${parentId}' in parents`;
+      const searchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,webViewLink)`;
+      const res = await driveFetch(searchUrl);
+      const data = await res.json();
+      if (data.files && data.files.length > 0) return data.files[0];
+
+      const metadata = {
+        name,
+        mimeType: 'application/vnd.google-apps.folder'
+      };
+      if (parentId) metadata.parents = [parentId];
+      const createRes = await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name,webViewLink', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(metadata)
+      });
+      return await createRes.json();
+    }
+
+    async function ensureDriveWorkspace() {
+      const rootFolder = await findOrCreateFolder('orari lavoro', null);
+      rootFolderId = rootFolder.id;
+      const receiptsFolder = await findOrCreateFolder('scontrini', rootFolderId);
+      receiptsFolderId = receiptsFolder.id;
+
+      const q = `mimeType='text/csv' and name='ore_lavoro_e_note_spese.csv' and '${rootFolderId}' in parents and trashed=false`;
+      const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)`);
+      const data = await res.json();
+      if (data.files && data.files.length > 0) {
+        sheetFileId = data.files[0].id;
+      }
+    }
+
+    async function uploadPhotoToDrive(dataUrl, fileName) {
+      if (!receiptsFolderId) await ensureDriveWorkspace();
+      const [meta, base64Data] = dataUrl.split(',');
+      const mimeMatch = meta.match(/data:(.*?);base64/);
+      const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+      const byteCharacters = atob(base64Data);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) byteNumbers[i] = byteCharacters.charCodeAt(i);
+      const blob = new Blob([new Uint8Array(byteNumbers)], { type: mimeType });
+
+      const metadata = { name: fileName, parents: [receiptsFolderId] };
+      const formData = new FormData();
+      formData.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+      formData.append('file', blob);
+
+      const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + accessToken },
+        body: formData
+      });
+      if (!res.ok) throw new Error('Upload foto fallito');
+      const json = await res.json();
+      return json.webViewLink || '';
+    }
+
+    function recordsToCsv(allRecords) {
+      const headers = [
+        'Operatore', 'Data', 'InizioMattina', 'FineMattina', 'InizioPomeriggio', 'FinePomeriggio',
+        'Ferie', 'Permesso', 'OreLavorate', 'OrePermesso', 'Straordinari',
+        'Trasferta', 'Malattia', 'Festivita', 'Luogo',
+        'SpesaVitto', 'ChiVitto', 'PagVitto',
+        'SpesaHotel', 'ChiHotel', 'PagHotel',
+        'SpesaCarburante', 'PagCarburante',
+        'SpesaAltro', 'PagAltro',
+        'Foto1', 'Foto2', 'Foto3', 'Foto4',
+        'Note', 'TotaleSpese'
+      ];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = allRecords.map((r) => [
+        r.operatore, r.data, r.inizioMattina, r.fineMattina, r.inizioPom, r.finePom,
+        r.flagFerie ? 'TRUE' : 'FALSE', r.flagPermesso ? 'TRUE' : 'FALSE',
+        r.oreLavorate, r.orePermesso, r.straordinari,
+        r.flagTrasferta ? 'TRUE' : 'FALSE', r.flagMalattia ? 'TRUE' : 'FALSE', r.flagFestivita ? 'TRUE' : 'FALSE',
+        r.luogo,
+        Number(r.spesaVitto || 0).toFixed(2), r.chiVitto, r.pagVitto,
+        Number(r.spesaHotel || 0).toFixed(2), r.chiHotel, r.pagHotel,
+        Number(r.spesaCarburante || 0).toFixed(2), r.pagCarburante,
+        Number(r.spesaAltro || 0).toFixed(2), r.pagAltro,
+        (r.fotoLinks && r.fotoLinks[0]) || '',
+        (r.fotoLinks && r.fotoLinks[1]) || '',
+        (r.fotoLinks && r.fotoLinks[2]) || '',
+        (r.fotoLinks && r.fotoLinks[3]) || '',
+        r.note, Number(r.totaleSpese || 0).toFixed(2)
+      ].map(esc).join(','));
+      return [headers.map(esc).join(','), ...rows].join('
+');
+    }
+
+    async function syncCsvToDrive() {
+      if (!rootFolderId) await ensureDriveWorkspace();
+      const all = await idbGetAll(STORE_RECORDS);
+      all.sort((a, b) => (a.data || '').localeCompare(b.data || ''));
+      const csvContent = '﻿' + recordsToCsv(all);
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+      if (!sheetFileId) {
+        const metadata = { name: 'ore_lavoro_e_note_spese.csv', parents: [rootFolderId], mimeType: 'text/csv' };
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+        form.append('file', blob);
+        const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + accessToken },
+          body: form
+        });
+        const created = await res.json();
+        sheetFileId = created.id;
+      } else {
+        await fetch(`https://www.googleapis.com/upload/drive/v3/files/${sheetFileId}?uploadType=media`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': 'Bearer ' + accessToken,
+            'Content-Type': 'text/csv;charset=utf-8;'
+          },
+          body: blob
+        });
+      }
+    }
+
+    async function syncPendingRecords() {
+      if (!accessToken) return;
+      try {
+        await ensureDriveWorkspace();
+        const all = await idbGetAll(STORE_RECORDS);
+        let changed = false;
+        for (const rec of all) {
+          if (!rec.synced) {
+            rec.fotoLinks = rec.fotoLinks || ['', '', '', ''];
+            for (let i = 0; i < 4; i++) {
+              const localPhoto = rec.fotoData && rec.fotoData[i];
+              if (localPhoto && !rec.fotoLinks[i]) {
+                const fname = `${rec.data}_${(rec.operatore || 'op').replace(/\s+/g, '_')}_scontrino_${i + 1}.jpg`;
+                rec.fotoLinks[i] = await uploadPhotoToDrive(localPhoto, fname);
+              }
+            }
+            rec.synced = true;
+            await idbPut(STORE_RECORDS, rec);
+            changed = true;
+          }
+        }
+        if (changed || all.length > 0) {
+          await syncCsvToDrive();
+        }
+        await renderHistory();
+        showToast('Sincronizzato su Google Drive ("orari lavoro")');
+      } catch (err) {
+        console.error(err);
+        showToast('Errore sincronizzazione: salvato in locale');
+      }
+    }
+
+    document.getElementById('entryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { netWorked, extra, tot } = recalcTotals();
+      const fotoData = [];
+      for (let i = 1; i <= 4; i++) {
+        const img = document.getElementById('preview' + i);
+        fotoData.push(!img.classList.contains('hidden') && img.src ? img.src : '');
+      }
+
+      const record = {
+        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        operatore: document.getElementById('operatore').value.trim(),
+        data: document.getElementById('data').value,
+        inizioMattina: document.getElementById('inizioMattina').value,
+        fineMattina: document.getElementById('fineMattina').value,
+        inizioPom: document.getElementById('inizioPom').value,
+        finePom: document.getElementById('finePom').value,
+        flagFerie: document.getElementById('flagFerie').checked,
+        flagPermesso: document.getElementById('flagPermesso').checked,
+        oreLavorate: formatHours(netWorked),
+        orePermesso: document.getElementById('orePermesso').value || '0',
+        straordinari: formatHours(extra),
+        flagTrasferta: document.getElementById('flagTrasferta').checked,
+        flagMalattia: document.getElementById('flagMalattia').checked,
+        flagFestivita: document.getElementById('flagFestivita').checked,
+        luogo: document.getElementById('luogo').value.trim(),
+        spesaVitto: document.getElementById('spesaVitto').value || '0.00',
+        chiVitto: document.getElementById('chiVitto').value.trim(),
+        pagVitto: document.getElementById('pagVitto').value,
+        spesaHotel: document.getElementById('spesaHotel').value || '0.00',
+        chiHotel: document.getElementById('chiHotel').value.trim(),
+        pagHotel: document.getElementById('pagHotel').value,
+        spesaCarburante: document.getElementById('spesaCarburante').value || '0.00',
+        pagCarburante: document.getElementById('pagCarburante').value,
+        spesaAltro: document.getElementById('spesaAltro').value || '0.00',
+        pagAltro: document.getElementById('pagAltro').value,
+        note: document.getElementById('note').value.trim(),
+        totaleSpese: tot.toFixed(2),
+        fotoData,
+        fotoLinks: ['', '', '', ''],
+        synced: false
+      };
+
+      await idbPut(STORE_RECORDS, record);
+      showToast('Salvato sul telefono');
+
+      if (accessToken) {
+        await syncPendingRecords();
+      } else {
+        await renderHistory();
+      }
+      resetFormKeepUser();
+    });
+
+    function resetFormKeepUser() {
+      const op = document.getElementById('operatore').value;
+      document.getElementById('entryForm').reset();
+      document.getElementById('operatore').value = op;
+      document.getElementById('data').valueAsDate = new Date();
+      document.getElementById('inizioMattina').value = '08:00';
+      document.getElementById('fineMattina').value = '12:00';
+      document.getElementById('inizioPom').value = '13:00';
+      document.getElementById('finePom').value = '17:00';
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('preview' + i).classList.add('hidden');
+        document.getElementById('preview' + i).src = '';
+      }
+      recalcTotals();
+    }
+
+    async function renderHistory() {
+      const all = await idbGetAll(STORE_RECORDS);
+      const mese = document.getElementById('filterMese').value;
+      const syncFilter = document.getElementById('filterSync').value;
+
+      const filtered = all
+        .filter((r) => (!mese || (r.data || '').startsWith(mese)))
+        .filter((r) => syncFilter === 'all' || (syncFilter === 'synced' ? r.synced : !r.synced))
+        .sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+
+      let totOre = 0;
+      let totSpese = 0;
+      filtered.forEach((r) => {
+        const [hh, mm] = (r.oreLavorate || '00:00').split(':').map(Number);
+        totOre += (hh || 0) + ((mm || 0) / 60);
+        totSpese += parseFloat(r.totaleSpese || 0);
+      });
+
+      document.getElementById('historySummary').innerHTML = `
+        <span>Record: <strong>${filtered.length}</strong></span>
+        <span>Ore totali: <strong>${formatHours(totOre)}</strong></span>
+        <span>Spese totali: <strong>€ ${totSpese.toFixed(2)}</strong></span>
+      `;
+
+      const list = document.getElementById('historyList');
+      if (!filtered.length) {
+        list.innerHTML = '<p style="color:var(--muted)">Nessun record trovato.</p>';
+        return;
+      }
+
+      list.innerHTML = filtered.map((r) => `
+        <div class="record-item">
+          <div class="record-top">
+            <strong>${r.data} • ${r.operatore}</strong>
+            <span class="badge ${r.synced ? 'synced' : 'pending'}">${r.synced ? 'Su Drive' : 'In coda'}</span>
+          </div>
+          <div style="font-size:0.88rem; margin-top:6px; color:#cbd5e1;">
+            Ore: <strong>${r.oreLavorate}</strong> (Straord: ${r.straordinari}) • Spese: <strong>€ ${Number(r.totaleSpese || 0).toFixed(2)}</strong>
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
+            ${r.luogo ? 'Luogo: ' + r.luogo : ''} ${r.note ? '• ' + r.note : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('shareFolderBtn').addEventListener('click', async () => {
+      const email = document.getElementById('titolareEmail').value.trim();
+      const role = document.getElementById('titolareRuolo').value;
+      if (!email) { showToast('Inserisci l'email del titolare'); return; }
+      if (!accessToken) { await connectGoogleDrive(true); }
+      if (!accessToken) return;
+      try {
+        await ensureDriveWorkspace();
+        await driveFetch(`https://www.googleapis.com/drive/v3/files/${rootFolderId}/permissions?sendNotificationEmail=true`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'user',
+            role: role,
+            emailAddress: email
+          })
+        });
+        document.getElementById('shareResult').textContent = `Cartella "orari lavoro" condivisa con ${email} (${role}).`;
+        showToast('Condivisione completata');
+      } catch (err) {
+        console.error(err);
+        showToast('Errore durante la condivisione su Drive');
+      }
+    });
+
+    document.getElementById('openFolderBtn').addEventListener('click', async () => {
+      if (!accessToken) { await connectGoogleDrive(true); }
+      if (!accessToken) return;
+      await ensureDriveWorkspace();
+      window.open(`https://drive.google.com/drive/folders/${rootFolderId}`, '_blank');
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+      const cid = document.getElementById('googleClientId').value.trim();
+      await idbPut(STORE_META, { key: 'clientId', value: cid });
+      showToast('Client ID salvato');
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', async () => {
+      const all = await idbGetAll(STORE_RECORDS);
+      const csv = '﻿' + recordsToCsv(all);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ore_lavoro_locale.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('clearLocalBtn').addEventListener('click', async () => {
+      if (!confirm('Vuoi eliminare tutti i record salvati sul telefono?')) return;
+      const tx = db.transaction(STORE_RECORDS, 'readwrite');
+      tx.objectStore(STORE_RECORDS).clear();
+      tx.oncomplete = () => { renderHistory(); showToast('Database locale svuotato'); };
+    });
+
+    function switchView(viewId) {
+      ['view-form', 'view-history', 'view-share', 'view-settings'].forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+      if (viewId === 'view-history') renderHistory();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', () => connectGoogleDrive(true));
+    document.getElementById('syncAllBtn').addEventListener('click', async () => {
+      if (!accessToken) await connectGoogleDrive(true);
+      else await syncPendingRecords();
+    });
+    document.getElementById('resetFormBtn').addEventListener('click', resetFormKeepUser);
+    document.getElementById('filterMese').addEventListener('change', renderHistory);
+    document.getElementById('filterSync').addEventListener('change', renderHistory);
+
+    ['inizioMattina', 'fineMattina', 'inizioPom', 'finePom', 'orePermesso',
+     'spesaVitto', 'spesaHotel', 'spesaCarburante', 'spesaAltro',
+     'flagFerie', 'flagMalattia', 'flagFestivita'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', recalcTotals);
+      document.getElementById(id).addEventListener('change', recalcTotals);
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').classList.remove('hidden');
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBtn').classList.add('hidden');
+    });
+
+    (async function boot() {
+      await openDB();
+      initPhotoBoxes();
+      document.getElementById('data').valueAsDate = new Date();
+      const savedCid = await idbGet(STORE_META, 'clientId');
+      if (savedCid && savedCid.value) {
+        document.getElementById('googleClientId').value = savedCid.value;
+      }
+      recalcTotals();
+      updateDriveStatus();
+      await renderHistory();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW:', err));
+      }
+    })();
+  </script>
+</body>
+</html>
