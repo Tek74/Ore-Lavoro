@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0284c7" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Orari Lavoro" />
@@ -34,7 +35,6 @@
     }
     .hidden { display: none !important; }
 
-    /* SCHERMATA LOGIN INIZIALE */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -48,7 +48,7 @@
     .login-card {
       width: 100%;
       max-width: 420px;
-      background: rgba(30, 41, 59, 0.92);
+      background: rgba(30, 41, 59, 0.94);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 28px 22px;
@@ -110,7 +110,6 @@
       text-align: left;
     }
 
-    /* APP PRINCIPALE POST-LOGIN */
     #appShell { padding-bottom: 84px; }
     header {
       position: sticky;
@@ -271,7 +270,6 @@
 </head>
 <body>
 
-  <!-- SCHERMATA 0: LOGO ORARI DI LAVORO + LOGIN GOOGLE OBBLIGATORIO -->
   <section id="loginScreen">
     <div class="login-card">
       <div class="app-logo" aria-hidden="true">
@@ -310,7 +308,6 @@
     </div>
   </section>
 
-  <!-- APPLICAZIONE COMPLETA (VISIBILE DOPO LOGIN GOOGLE) -->
   <div id="appShell" class="hidden">
     <header>
       <div class="brand">
@@ -332,7 +329,6 @@
     </header>
 
     <main>
-      <!-- VISTA 1: INSERIMENTO -->
       <section id="view-form">
         <div class="card">
           <h2>Nuova Registrazione Giornaliera</h2>
@@ -484,7 +480,6 @@
         </div>
       </section>
 
-      <!-- VISTA 2: STORICO LOCALE -->
       <section id="view-history" class="hidden">
         <div class="card">
           <h2>Storico Registrazioni (Telefono + Drive)</h2>
@@ -507,7 +502,6 @@
         </div>
       </section>
 
-      <!-- VISTA 3: CONDIVISIONE TITOLARE -->
       <section id="view-share" class="hidden">
         <div class="card">
           <h2>Condivisione con il Titolare</h2>
@@ -533,7 +527,6 @@
         </div>
       </section>
 
-      <!-- VISTA 4: IMPOSTAZIONI -->
       <section id="view-settings" class="hidden">
         <div class="card">
           <h2>Configurazione Google OAuth</h2>
@@ -780,7 +773,7 @@
       const res = await fetch(url, Object.assign({}, options, { headers }));
       if (res.status === 401) {
         logoutToLoginScreen();
-        showLoginError('Sessione Google scaduta. Effettua nuovamente l'accesso.');
+        showLoginError("Sessione Google scaduta. Effettua nuovamente l'accesso.");
         throw new Error('401 Unauthorized');
       }
       if (!res.ok) {
@@ -1059,7 +1052,7 @@
     document.getElementById('shareFolderBtn').addEventListener('click', async () => {
       const email = document.getElementById('titolareEmail').value.trim();
       const role = document.getElementById('titolareRuolo').value;
-      if (!email) { showToast('Inserisci l'email del titolare'); return; }
+      if (!email) { showToast("Inserisci l'email del titolare"); return; }
       try {
         await ensureDriveWorkspace();
         await driveFetch(`https://www.googleapis.com/drive/v3/files/${rootFolderId}/permissions?sendNotificationEmail=true`, {
